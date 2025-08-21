@@ -1,0 +1,26 @@
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.remote.DesiredCapabilities;
+import org.openqa.selenium.remote.RemoteWebDriver;
+import org.testng.annotations.Test;
+
+public class GoogleTest {
+	
+	@Test
+	public void StartGoogle() throws MalformedURLException, URISyntaxException {
+		
+		
+		DesiredCapabilities caps = new DesiredCapabilities();
+		caps.setBrowserName("chrome");
+		
+		
+		WebDriver driver = new RemoteWebDriver(new URI("http://192.168.2.12:4444").toURL(), caps);
+		driver.get("https://www.google.com");
+		System.out.println(driver.getTitle());
+		driver.close();
+	}
+
+}
